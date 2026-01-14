@@ -2,7 +2,7 @@
 import React from 'react';
 import { Form as FinalForm, FormSpy } from 'react-final-form';
 import { injectIntl } from '../../../util/reactIntl';
-import { types as sdkTypes } from '../../../util/sdkLoader';
+import { sdkTypes } from '@vansite/ts-sharetribe-flex-sdk';
 import { Button } from '../../../components';
 import { required, bookingDateRequired, composeValidators } from '../../../util/validators';
 import { LINE_ITEM_HOUR, TIME_SLOT_TIME } from '../../../util/types';

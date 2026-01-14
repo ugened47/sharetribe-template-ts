@@ -102,8 +102,8 @@ export const Empty = {
     },
     termsAndConditions: (
       <TermsAndConditions
-        onOpenTermsOfService={() => setTosModalOpen(true)}
-        onOpenPrivacyPolicy={() => setPrivacyModalOpen(true)}
+        onOpenTermsOfService={() => console.log('open terms of service')}
+        onOpenPrivacyPolicy={() => console.log('open privacy policy')}
         formId="SignupFormExample"
         intl={fakeIntl}
       />

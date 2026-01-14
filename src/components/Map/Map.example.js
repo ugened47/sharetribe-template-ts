@@ -1,6 +1,6 @@
 import React from 'react';
 import Map from './Map';
-import { types as sdkTypes } from '../../util/sdkLoader';
+import { sdkTypes } from '@vansite/ts-sharetribe-flex-sdk';
 import { obfuscatedCoordinates } from '../../util/maps';
 import defaultConfig from '../../config/configDefault';
 

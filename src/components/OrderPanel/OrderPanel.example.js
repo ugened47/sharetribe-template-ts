@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { types as sdkTypes } from '../../util/sdkLoader';
+import { sdkTypes } from '@vansite/ts-sharetribe-flex-sdk';
 import { LISTING_STATE_CLOSED, TIME_SLOT_TIME } from '../../util/types';
 import { createListing, createUser } from '../../util/testData';
 

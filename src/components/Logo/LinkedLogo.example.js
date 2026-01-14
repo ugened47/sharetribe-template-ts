@@ -1,4 +1,4 @@
-import LinkedLogo from './LinkedLogo';
+import LinkedLogo from '../LinkedLogo/LinkedLogo';
 
 export const LinkedLogo_desktop = {
   component: LinkedLogo,

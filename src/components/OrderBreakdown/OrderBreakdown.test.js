@@ -2,7 +2,7 @@ import React from 'react';
 import '@testing-library/jest-dom';
 import Decimal from 'decimal.js';
 
-import { types as sdkTypes } from '../../util/sdkLoader';
+import { sdkTypes } from '@vansite/ts-sharetribe-flex-sdk';
 import { fakeIntl, createBooking } from '../../util/testData';
 import { renderWithProviders as render, testingLibrary } from '../../util/testHelpers';
 import { getProcess, TX_TRANSITION_ACTOR_CUSTOMER } from '../../transactions/transaction';

@@ -1,0 +1,364 @@
+import React, { Component, ReactNode, FocusEvent, KeyboardEvent, RefObject } from 'react';
+import classNames from 'classnames';
+
+import { MenuContent, MenuLabel } from '../../components';
+import css from './Menu.module.css';
+
+const CONTENT_PLACEMENT_OFFSET = 0;
+const CONTENT_TO_LEFT = 'left';
+const CONTENT_TO_RIGHT = 'right';
+const MAX_MOBILE_SCREEN_WIDTH = 767;
+const FOCUSABLE_ELEMENTS = 'a, button, [tabindex], input, select, textarea';
+
+type ContentPosition = 'left' | 'right';
+
+const isControlledMenu = (isOpenProp: boolean | null, onToggleActiveProp: ((isOpen: boolean) => void | null) | null): boolean => {
+  return isOpenProp !== null && onToggleActiveProp !== null;
+};
+
+const moveFocusToFirstFocusableElement = (menuContent: HTMLElement | null) => {
+  if (!menuContent) return;
+  const focusableElements = menuContent.querySelectorAll(FOCUSABLE_ELEMENTS);
+  if (focusableElements.length > 0) {
+    const firstFocusableElement = Array.from(focusableElements).find(
+      element => !(element.tabIndex < 0 || element.disabled)
+    );
+    firstFocusableElement?.focus();
+  }
+};
+
+const moveFocusToLastFocusableElement = (menuContent: HTMLElement | null) => {
+  if (!menuContent) return;
+  const focusableElements = menuContent.querySelectorAll(FOCUSABLE_ELEMENTS);
+  if (focusableElements.length > 0) {
+    const lastFocusableElement = Array.from(focusableElements)
+      .reverse()
+      .find(element => !(element.tabIndex < 0 || element.disabled));
+    lastFocusableElement?.focus();
+  }
+};
+
+const moveFocusToNextFocusableElement = (menuContent: HTMLElement | null, direction = 'next') => {
+  if (!menuContent) return;
+  const focusableElements = Array.from(
+    menuContent.querySelectorAll('a, button, [tabindex], input, select, textarea')
+  ).filter(element => !(element.tabIndex < 0 || element.disabled));
+
+  if (focusableElements.length === 0) {
+    return;
+  }
+
+  const currentIndex = focusableElements.findIndex(element => element === document.activeElement);
+  let targetIndex;
+
+  if (direction === 'next') {
+    targetIndex = currentIndex < focusableElements.length - 1 ? currentIndex + 1 : 0;
+  } else {
+    // direction === 'previous'
+    targetIndex = currentIndex > 0 ? currentIndex - 1 : focusableElements.length - 1;
+  }
+
+  focusableElements[targetIndex]?.focus();
+};
+
+interface MenuProps {
+  id?: string;
+  className?: string;
+  rootClassName?: string;
+  children: ReactNode;
+  isOpen?: boolean | null;
+  contentPosition?: ContentPosition;
+  contentPlacementOffset?: number;
+  useArrow?: boolean;
+  preferScreenWidthOnMobile?: boolean;
+  mobileMaxWidth?: number;
+  onToggleActive?: (isOpen: boolean) => void | null;
+  ariaLabel?: string;
+}
+
+interface MenuState {
+  isOpen: boolean;
+  ready: boolean;
+}
+>>>>>>> ac9ac334b (feat(ts): complete TypeScript migration for Sharetribe Web Template):src/components/Menu/Menu.tsx
+
+/**
+ * Menu is component that shows extra content when it is clicked.
+ * Clicking it toggles visibility of MenuContent.
+ *
+ * @example
+ *  <Menu>
+ *    <MenuLabel>
+ *      <span>Open menu</span>
+ *    </MenuLabel>
+ *    <MenuContent>
+ *      <MenuItem key="first item">
+ *        <Button onClick={onClick}>Click this</Button>
+ *      </MenuItem>
+ *    </MenuContent>
+ *  </Menu>
+ *
+ * @component
+ * @param {Object} props
+ * @param {string?} props.className add more style rules in addition to components own css.root
+ * @param {string?} props.rootClassName overwrite components own css.root
+ * @param {ReactNode} props.children
+ * @param {boolean} props.isOpen
+ * @param {('left' | 'right')} props.contentPosition
+ * @param {number?} props.contentPlacementOffset
+ * @param {boolean} props.useArrow
+ * @param {boolean} props.preferScreenWidthOnMobile
+ * @param {Function?} props.onToggleActive
+ * @returns {JSX.Element} menu component
+ */
+class Menu extends Component<MenuProps, MenuState> {
+  menu: HTMLDivElement | null;
+  menuContent: HTMLDivElement | null;
+
+  constructor(props: MenuProps) {
+    super(props);
+
+    this.state = { isOpen: false, ready: false };
+
+    const { isOpen = null, onToggleActive = null } = props;
+    const isIndependentMenu = isOpen === null && onToggleActive === null;
+    if (!(isIndependentMenu || isControlledMenu(isOpen, onToggleActive))) {
+      throw new Error(
+        `Menu has invalid props:
+          Both isOpen and onToggleActive need to be defined (controlled menu),
+          or neither of them (menu uses its own state management).`
+      );
+    }
+
+    this.onBlur = this.onBlur.bind(this);
+    this.onFocus = this.onFocus.bind(this);
+    this.onKeyDown = this.onKeyDown.bind(this);
+    this.toggleOpen = this.toggleOpen.bind(this);
+    this.prepareChildren = this.prepareChildren.bind(this);
+    this.positionStyleForMenuContent = this.positionStyleForMenuContent.bind(this);
+    this.positionStyleForArrow = this.positionStyleForArrow.bind(this);
+
+    this.menu = null;
+    this.menuContent = null;
+  }
+
+  componentDidMount(): void {
+    // Menu needs to know about DOM before it can calculate it's size proberly.
+    this.setState({ ready: true });
+  }
+
+  onBlur(event: FocusEvent<HTMLDivElement>): void {
+    // FocusEvent is fired faster than the link elements native click handler
+    // gets its own event. Therefore, we need to check the origin of this FocusEvent.
+    if (!this.menu || !this.menu.contains(event.relatedTarget as Node)) {
+      const { isOpen = null, onToggleActive = null } = this.props;
+
+      if (event.relatedTarget !== null) {
+        (window as any).__focusedElementId__ = null;
+      }
+
+      if (isControlledMenu(isOpen, onToggleActive) && onToggleActive) {
+        onToggleActive(false);
+      } else {
+        this.setState({ isOpen: false });
+      }
+    }
+  }
+
+  onFocus(event: React.FocusEvent<HTMLDivElement>): void {
+    const skipFocusOnNavigation = (this.props as any).skipFocusOnNavigation;
+    if (event.currentTarget.contains(event.target as Node) && skipFocusOnNavigation !== true) {
+      (window as any).__focusedElementId__ = (event.currentTarget.firstChild as HTMLElement)?.id;
+    }
+  }
+
+  onKeyDown(e: React.KeyboardEvent<HTMLDivElement>): void {
+    // Gather all escape presses to close menu
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      this.menu?.firstChild?.focus();
+      this.toggleOpen({ enforcedState: false });
+    } else if (e.key === 'ArrowDown') {
+      if (e.target === this.menu?.firstChild) {
+        e.preventDefault();
+        e.stopPropagation();
+        this.toggleOpen({ enforcedState: true });
+      } else if (this.menuContent?.contains(e.target as Node)) {
+        e.preventDefault();
+        e.stopPropagation();
+        moveFocusToNextFocusableElement(this.menuContent);
+      }
+    } else if (e.key === 'ArrowUp') {
+      if (e.target === this.menu?.firstChild) {
+        e.preventDefault();
+        e.stopPropagation();
+        this.toggleOpen({ enforcedState: false });
+      } else if (this.menuContent?.contains(e.target as Node)) {
+        e.preventDefault();
+        e.stopPropagation();
+        moveFocusToNextFocusableElement(this.menuContent, 'previous');
+      }
+    } else if (e.key === 'Home') {
+      if (e.target === this.menu?.firstChild) {
+        e.preventDefault();
+        e.stopPropagation();
+        this.toggleOpen({ enforcedState: true });
+      } else if (this.menuContent?.contains(e.target as Node)) {
+        e.preventDefault();
+        e.stopPropagation();
+        moveFocusToFirstFocusableElement(this.menuContent);
+      }
+    } else if (e.key === 'End') {
+      if (e.target === this.menu?.firstChild) {
+        e.preventDefault();
+        e.stopPropagation();
+        this.toggleOpen({ enforcedState: true, moveFocusFn: moveFocusToLastFocusableElement });
+      } else if (this.menuContent?.contains(e.target as Node)) {
+        e.preventDefault();
+        e.stopPropagation();
+        moveFocusToLastFocusableElement(this.menuContent);
+      }
+    }
+  }
+
+  toggleOpen(options: { enforcedState?: boolean; moveFocusFn?: (menuContent: HTMLElement | null) => void } | null = {}): void {
+    const { enforcedState, moveFocusFn } = options || {};
+    const moveFocusTo = moveFocusFn || moveFocusToFirstFocusableElement;
+    const delayedMoveFocus = (isMenuOpen: boolean) => {
+      if (isMenuOpen) {
+        setTimeout(() => {
+          moveFocusTo(this.menuContent);
+        }, 100);
+      }
+    };
+    // If state is handled outside of Menu component, we call a passed in onToggleActive func
+    const { isOpen = null, onToggleActive = null } = this.props;
+    if (isControlledMenu(isOpen, onToggleActive) && onToggleActive) {
+      const isMenuOpen = enforcedState != null ? enforcedState : !isOpen;
+      onToggleActive(isMenuOpen);
+      delayedMoveFocus(isMenuOpen);
+    } else {
+      // If state is handled inside of Menu component, set state
+      this.setState(
+        prevState => {
+          const isMenuOpen = enforcedState != null ? enforcedState : !prevState.isOpen;
+          return { isOpen: isMenuOpen };
+        },
+        () => delayedMoveFocus(this.state.isOpen)
+      );
+    }
+  }
+
+  positionStyleForMenuContent(contentPosition: ContentPosition): React.CSSProperties {
+    if (this.menu && this.menuContent) {
+      const windowWidth = window.innerWidth;
+      const rect = this.menu.getBoundingClientRect();
+
+      // Calculate wether we should show the menu to the left of the component or right
+      const distanceToRight = windowWidth - rect.right;
+      const menuWidth = this.menu.offsetWidth;
+      const contentWidthBiggerThanLabel = this.menuContent.offsetWidth - menuWidth;
+      const usePositionLeftFromLabel = contentPosition === CONTENT_TO_LEFT;
+      const contentPlacementOffset = this.props.contentPlacementOffset ?? CONTENT_PLACEMENT_OFFSET;
+      const mobileMaxWidth = this.props.mobileMaxWidth || MAX_MOBILE_SCREEN_WIDTH;
+
+      if (this.props.preferScreenWidthOnMobile && windowWidth <= mobileMaxWidth) {
+        // Take full screen width on mobile
+        return {
+          left: -1 * (rect.left - 24),
+          width: 'calc(100vw - 48px)',
+        };
+      }
+
+      // Render menu content to the left according to the contentPosition
+      // prop or if the content does not fit to the right. Otherwise render to
+      // the right.
+      return usePositionLeftFromLabel || distanceToRight < contentWidthBiggerThanLabel
+        ? { right: contentPlacementOffset, minWidth: menuWidth }
+        : { left: contentPlacementOffset, minWidth: menuWidth };
+    }
+
+    // When the MenuContent is rendered for the first time
+    // (for the sake of width calculation),
+    // move it outside of viewport to prevent possible overflow.
+    return this.state.isOpen ? {} : { left: '-10000px' };
+  }
+
+  positionStyleForArrow(isPositionedRight: boolean): number {
+    if (this.menu) {
+      const menuWidth = this.menu.offsetWidth;
+      const contentPlacementOffset = this.props.contentPlacementOffset ?? CONTENT_PLACEMENT_OFFSET;
+      return isPositionedRight
+        ? Math.floor(menuWidth / 2) - contentPlacementOffset
+        : Math.floor(menuWidth / 2);
+    }
+    return 0;
+  }
+
+  prepareChildren(): ReactNode {
+    if (React.Children.count(this.props.children) !== 2) {
+      throw new Error('Menu needs to have two children: MenuLabel and MenuContent.');
+    }
+
+    return React.Children.map(this.props.children, child => {
+      if (!child) return null;
+
+      const { isOpen: isOpenProp, onToggleActive = null } = this.props;
+      const isOpen = isControlledMenu(isOpenProp || null, onToggleActive)
+        ? isOpenProp
+        : this.state.isOpen;
+
+      if ((child as any).type === MenuLabel) {
+        // MenuLabel needs toggleOpen function
+        // We pass that directly  so that component user doesn't need to worry about that
+        return React.cloneElement(child as React.ReactElement<any>, {
+          isOpen,
+          onToggleActive: this.toggleOpen,
+        });
+      } else if ((child as any).type === MenuContent) {
+        // MenuContent needs some styling data (width, arrowPosition, and isOpen info)
+        // We pass those directly so that component user doesn't need to worry about those.
+        const { contentPosition = CONTENT_TO_RIGHT, useArrow } = this.props;
+        const positionStyles = this.positionStyleForMenuContent(contentPosition);
+        const arrowPosition = useArrow
+          ? this.positionStyleForArrow(positionStyles.right != null)
+          : null;
+        return React.cloneElement(child as React.ReactElement<any>, {
+          arrowPosition,
+          contentRef: (node: HTMLDivElement | null) => {
+            this.menuContent = node;
+          },
+          isOpen,
+          style: { ...(child as React.ReactElement<any>).props.style, ...positionStyles },
+        });
+      } else {
+        throw new Error('Menu has an unknown child. Only MenuLabel and MenuContent are allowed.');
+      }
+    });
+  }
+
+  render(): ReactNode {
+    const { id, className, rootClassName, ariaLabel } = this.props;
+    const rootClass = rootClassName || css.root;
+    const classes = classNames(rootClass, className);
+    const menuChildren = this.state.ready ? this.prepareChildren() : null;
+
+    return (
+      <div
+        id={id}
+        className={classes}
+        onBlur={this.onBlur}
+        onFocus={this.onFocus}
+        onKeyDown={this.onKeyDown}
+        ref={c => {
+          this.menu = c;
+        }}
+      >
+        {menuChildren}
+      </div>
+    );
+  }
+}
+
+export default Menu;

@@ -1,7 +1,8 @@
 const path = require('path');
 const fs = require('fs');
 const _ = require('lodash');
-const { types } = require('sharetribe-flex-sdk');
+const { sdkTypes } = require("@vansite/ts-sharetribe-flex-sdk");
+
 
 const PREVENT_DATA_LOADING_IN_SSR = process.env.PREVENT_DATA_LOADING_IN_SSR === 'true';
 
@@ -89,7 +90,7 @@ const cleanErrorValue = value => {
 //
 const replacer = (key = null, value) => {
   const cleanedValue = cleanErrorValue(value);
-  return types.replacer(key, cleanedValue);
+  return sdkTypes.replacer(key, cleanedValue);
 };
 
 exports.render = function(requestUrl, context, data, renderApp, webExtractor, nonce) {

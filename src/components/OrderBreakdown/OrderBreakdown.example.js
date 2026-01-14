@@ -1,5 +1,5 @@
 import Decimal from 'decimal.js';
-import { types as sdkTypes } from '../../util/sdkLoader';
+import { sdkTypes } from '@vansite/ts-sharetribe-flex-sdk';
 import { DATE_TYPE_DATE, DATE_TYPE_DATETIME } from '../../util/types';
 import { TX_TRANSITION_ACTOR_CUSTOMER, getProcess } from '../../transactions/transaction';
 

@@ -1,5 +1,5 @@
 import Decimal from 'decimal.js';
-import { types as sdkTypes } from './sdkLoader';
+import { sdkTypes } from '@vansite/ts-sharetribe-flex-sdk';
 import {
   MIN_SAFE_INTEGER,
   MAX_SAFE_INTEGER,

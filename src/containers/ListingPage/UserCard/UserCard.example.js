@@ -1,5 +1,5 @@
 import { createUser, createCurrentUser } from '../../../util/testData';
-import { types as sdkTypes } from '../../../util/sdkLoader';
+import { sdkTypes } from '@vansite/ts-sharetribe-flex-sdk';
 import UserCard from './UserCard';
 
 const { UUID } = sdkTypes;

@@ -1,5 +1,5 @@
 import UserDisplayName from './UserDisplayName';
-import { types as sdkTypes } from '../../util/sdkLoader';
+import { sdkTypes } from '@vansite/ts-sharetribe-flex-sdk';
 import { fakeIntl } from '../../util/testData';
 
 const { UUID } = sdkTypes;

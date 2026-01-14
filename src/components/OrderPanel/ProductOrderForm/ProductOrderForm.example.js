@@ -1,6 +1,6 @@
 import Decimal from 'decimal.js';
 import loadable from '@loadable/component';
-import { types as sdkTypes } from '../../../util/sdkLoader';
+import { sdkTypes } from '@vansite/ts-sharetribe-flex-sdk';
 import { injectIntl } from '../../../util/reactIntl';
 import { LINE_ITEM_ITEM } from '../../../util/types';
 

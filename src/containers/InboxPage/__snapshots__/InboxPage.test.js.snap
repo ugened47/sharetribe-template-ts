@@ -2704,7 +2704,7 @@ exports[`InboxPage InboxItem: default-booking process with "hour" check booking:
 </div>
 `;
 
-exports[`InboxPage InboxItem: default-inquiry process with "inquiry" item check inquiry: transition/inquire-without-payment 1`] = `
+exports[`InboxPage InboxItem: default-inquiry process with "inquiry" item check inquiry: transition/inquire 1`] = `
 <div
   class="item"
 >
@@ -2725,7 +2725,7 @@ exports[`InboxPage InboxItem: default-inquiry process with "inquiry" item check 
   </div>
   <a
     class="itemLink"
-    href="/sale/id-inquiry-INQUIRE_WITHOUT_PAYMENT-sale"
+    href="/sale/id-inquiry-INQUIRE-sale"
   >
     <div
       class="rowNotificationDot"
@@ -2751,10 +2751,126 @@ exports[`InboxPage InboxItem: default-inquiry process with "inquiry" item check 
       class="itemState"
     >
       <div
-        class="stateName stateActionNeeded"
+        class="stateName stateNoActionNeeded"
       >
         <span>
-          InboxPage.default-inquiry.free-inquiry.status
+          InboxPage.default-inquiry.inquiry.status
+        </span>
+      </div>
+    </div>
+  </a>
+</div>
+`;
+
+exports[`InboxPage InboxItem: default-inquiry process with "inquiry" item check inquiry: transition/request-payment 1`] = `
+<div
+  class="item"
+>
+  <div
+    class="itemAvatar"
+  >
+    <a
+      class="root"
+      href="/u/customer"
+      title="customer display name"
+    >
+      <span
+        class="initials"
+      >
+        TT
+      </span>
+    </a>
+  </div>
+  <a
+    class="itemLink"
+    href="/sale/id-inquiry-REQUEST_PAYMENT-sale"
+  >
+    <div
+      class="rowNotificationDot"
+    />
+    <div
+      class="itemUsername"
+    >
+      <span
+        class=""
+      >
+        customer display name
+      </span>
+    </div>
+    <div
+      class="itemTitle"
+    >
+      listing1 title
+    </div>
+    <div
+      class="itemDetails"
+    />
+    <div
+      class="itemState"
+    >
+      <div
+        class="stateName stateNoActionNeeded"
+      >
+        <span>
+          InboxPage.default-inquiry.pending-payment.status
+        </span>
+      </div>
+    </div>
+  </a>
+</div>
+`;
+
+exports[`InboxPage InboxItem: default-inquiry process with "inquiry" item check inquiry: transition/request-payment-after-inquiry 1`] = `
+<div
+  class="item"
+>
+  <div
+    class="itemAvatar"
+  >
+    <a
+      class="root"
+      href="/u/customer"
+      title="customer display name"
+    >
+      <span
+        class="initials"
+      >
+        TT
+      </span>
+    </a>
+  </div>
+  <a
+    class="itemLink"
+    href="/sale/id-inquiry-REQUEST_PAYMENT_AFTER_INQUIRY-sale"
+  >
+    <div
+      class="rowNotificationDot"
+    />
+    <div
+      class="itemUsername"
+    >
+      <span
+        class=""
+      >
+        customer display name
+      </span>
+    </div>
+    <div
+      class="itemTitle"
+    >
+      listing1 title
+    </div>
+    <div
+      class="itemDetails"
+    />
+    <div
+      class="itemState"
+    >
+      <div
+        class="stateName stateNoActionNeeded"
+      >
+        <span>
+          InboxPage.default-inquiry.pending-payment.status
         </span>
       </div>
     </div>
@@ -5550,7 +5666,7 @@ exports[`InboxPage InboxItem: default-purchase process with "item" InboxItem wit
 </div>
 `;
 
-exports[`InboxPage InboxItem: default-purchase process with "item" check purchase: transition/auto-cancel 1`] = `
+exports[`InboxPage InboxItem: default-purchase process with "item" check purchase: transition/accept 1`] = `
 <div
   class="item"
 >
@@ -5571,193 +5687,7 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   </div>
   <a
     class="itemLink"
-    href="/sale/id-purchase-AUTO_CANCEL-sale"
-  >
-    <div
-      class="rowNotificationDot"
-    />
-    <div
-      class="itemUsername"
-    >
-      <span
-        class=""
-      >
-        customer display name
-      </span>
-    </div>
-    <div
-      class="itemTitle"
-    >
-      listing1 title
-    </div>
-    <div
-      class="itemDetails"
-    >
-      <span>
-        InboxPage.quantity
-      </span>
-    </div>
-    <div
-      class="itemState"
-    >
-      <div
-        class="stateName stateConcluded stateNoActionNeeded"
-      >
-        <span>
-          InboxPage.default-purchase.canceled.status
-        </span>
-      </div>
-    </div>
-  </a>
-</div>
-`;
-
-exports[`InboxPage InboxItem: default-purchase process with "item" check purchase: transition/auto-cancel-from-disputed 1`] = `
-<div
-  class="item"
->
-  <div
-    class="itemAvatar"
-  >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
-    >
-      <span
-        class="initials"
-      >
-        TT
-      </span>
-    </a>
-  </div>
-  <a
-    class="itemLink"
-    href="/sale/id-purchase-AUTO_CANCEL_FROM_DISPUTED-sale"
-  >
-    <div
-      class="rowNotificationDot"
-    />
-    <div
-      class="itemUsername"
-    >
-      <span
-        class=""
-      >
-        customer display name
-      </span>
-    </div>
-    <div
-      class="itemTitle"
-    >
-      listing1 title
-    </div>
-    <div
-      class="itemDetails"
-    >
-      <span>
-        InboxPage.quantity
-      </span>
-    </div>
-    <div
-      class="itemState"
-    >
-      <div
-        class="stateName stateConcluded stateNoActionNeeded"
-      >
-        <span>
-          InboxPage.default-purchase.canceled.status
-        </span>
-      </div>
-    </div>
-  </a>
-</div>
-`;
-
-exports[`InboxPage InboxItem: default-purchase process with "item" check purchase: transition/auto-complete 1`] = `
-<div
-  class="item"
->
-  <div
-    class="itemAvatar"
-  >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
-    >
-      <span
-        class="initials"
-      >
-        TT
-      </span>
-    </a>
-  </div>
-  <a
-    class="itemLink"
-    href="/sale/id-purchase-AUTO_COMPLETE-sale"
-  >
-    <div
-      class="rowNotificationDot"
-    />
-    <div
-      class="itemUsername"
-    >
-      <span
-        class=""
-      >
-        customer display name
-      </span>
-    </div>
-    <div
-      class="itemTitle"
-    >
-      listing1 title
-    </div>
-    <div
-      class="itemDetails"
-    >
-      <span>
-        InboxPage.quantity
-      </span>
-    </div>
-    <div
-      class="itemState"
-    >
-      <div
-        class="stateName stateActionNeeded"
-      >
-        <span>
-          InboxPage.default-purchase.completed.status
-        </span>
-      </div>
-    </div>
-  </a>
-</div>
-`;
-
-exports[`InboxPage InboxItem: default-purchase process with "item" check purchase: transition/auto-mark-received 1`] = `
-<div
-  class="item"
->
-  <div
-    class="itemAvatar"
-  >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
-    >
-      <span
-        class="initials"
-      >
-        TT
-      </span>
-    </a>
-  </div>
-  <a
-    class="itemLink"
-    href="/sale/id-purchase-AUTO_MARK_RECEIVED-sale"
+    href="/sale/id-purchase-ACCEPT-sale"
   >
     <div
       class="rowNotificationDot"
@@ -5790,7 +5720,7 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
         class="stateName stateNoActionNeeded"
       >
         <span>
-          InboxPage.default-purchase.received.status
+          InboxPage.default-purchase.accepted.status
         </span>
       </div>
     </div>
@@ -5860,7 +5790,7 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
 </div>
 `;
 
-exports[`InboxPage InboxItem: default-purchase process with "item" check purchase: transition/cancel-from-disputed 1`] = `
+exports[`InboxPage InboxItem: default-purchase process with "item" check purchase: transition/complete 1`] = `
 <div
   class="item"
 >
@@ -5881,7 +5811,7 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   </div>
   <a
     class="itemLink"
-    href="/sale/id-purchase-CANCEL_FROM_DISPUTED-sale"
+    href="/sale/id-purchase-COMPLETE-sale"
   >
     <div
       class="rowNotificationDot"
@@ -5911,10 +5841,10 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
       class="itemState"
     >
       <div
-        class="stateName stateConcluded stateNoActionNeeded"
+        class="stateName stateNoActionNeeded"
       >
         <span>
-          InboxPage.default-purchase.canceled.status
+          InboxPage.default-purchase.delivered.status
         </span>
       </div>
     </div>
@@ -5988,7 +5918,7 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
 </div>
 `;
 
-exports[`InboxPage InboxItem: default-purchase process with "item" check purchase: transition/dispute 1`] = `
+exports[`InboxPage InboxItem: default-purchase process with "item" check purchase: transition/decline 1`] = `
 <div
   class="item"
 >
@@ -6009,7 +5939,7 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   </div>
   <a
     class="itemLink"
-    href="/sale/id-purchase-DISPUTE-sale"
+    href="/sale/id-purchase-DECLINE-sale"
   >
     <div
       class="rowNotificationDot"
@@ -6039,10 +5969,72 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
       class="itemState"
     >
       <div
-        class="stateName stateActionNeeded"
+        class="stateName stateNoActionNeeded"
       >
         <span>
-          InboxPage.default-purchase.disputed.status
+          InboxPage.default-purchase.declined.status
+        </span>
+      </div>
+    </div>
+  </a>
+</div>
+`;
+
+exports[`InboxPage InboxItem: default-purchase process with "item" check purchase: transition/expire 1`] = `
+<div
+  class="item"
+>
+  <div
+    class="itemAvatar"
+  >
+    <a
+      class="root"
+      href="/u/customer"
+      title="customer display name"
+    >
+      <span
+        class="initials"
+      >
+        TT
+      </span>
+    </a>
+  </div>
+  <a
+    class="itemLink"
+    href="/sale/id-purchase-EXPIRE-sale"
+  >
+    <div
+      class="rowNotificationDot"
+    />
+    <div
+      class="itemUsername"
+    >
+      <span
+        class=""
+      >
+        customer display name
+      </span>
+    </div>
+    <div
+      class="itemTitle"
+    >
+      listing1 title
+    </div>
+    <div
+      class="itemDetails"
+    >
+      <span>
+        InboxPage.quantity
+      </span>
+    </div>
+    <div
+      class="itemState"
+    >
+      <div
+        class="stateName stateNoActionNeeded"
+      >
+        <span>
+          InboxPage.default-purchase.expired.status
         </span>
       </div>
     </div>
@@ -6298,7 +6290,7 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
 </div>
 `;
 
-exports[`InboxPage InboxItem: default-purchase process with "item" check purchase: transition/inquire 1`] = `
+exports[`InboxPage InboxItem: default-purchase process with "item" check purchase: transition/operator-accept 1`] = `
 <div
   class="item"
 >
@@ -6319,7 +6311,7 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   </div>
   <a
     class="itemLink"
-    href="/sale/id-purchase-INQUIRE-sale"
+    href="/sale/id-purchase-OPERATOR_ACCEPT-sale"
   >
     <div
       class="rowNotificationDot"
@@ -6340,15 +6332,19 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
     </div>
     <div
       class="itemDetails"
-    />
+    >
+      <span>
+        InboxPage.quantity
+      </span>
+    </div>
     <div
       class="itemState"
     >
       <div
-        class="stateName stateActionNeeded"
+        class="stateName stateNoActionNeeded"
       >
         <span>
-          InboxPage.default-purchase.inquiry.status
+          InboxPage.default-purchase.accepted.status
         </span>
       </div>
     </div>
@@ -6356,7 +6352,7 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
 </div>
 `;
 
-exports[`InboxPage InboxItem: default-purchase process with "item" check purchase: transition/mark-delivered 1`] = `
+exports[`InboxPage InboxItem: default-purchase process with "item" check purchase: transition/operator-complete 1`] = `
 <div
   class="item"
 >
@@ -6377,7 +6373,7 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   </div>
   <a
     class="itemLink"
-    href="/sale/id-purchase-MARK_DELIVERED-sale"
+    href="/sale/id-purchase-OPERATOR_COMPLETE-sale"
   >
     <div
       class="rowNotificationDot"
@@ -6418,7 +6414,7 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
 </div>
 `;
 
-exports[`InboxPage InboxItem: default-purchase process with "item" check purchase: transition/mark-received 1`] = `
+exports[`InboxPage InboxItem: default-purchase process with "item" check purchase: transition/operator-decline 1`] = `
 <div
   class="item"
 >
@@ -6439,7 +6435,7 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   </div>
   <a
     class="itemLink"
-    href="/sale/id-purchase-MARK_RECEIVED-sale"
+    href="/sale/id-purchase-OPERATOR_DECLINE-sale"
   >
     <div
       class="rowNotificationDot"
@@ -6472,255 +6468,7 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
         class="stateName stateNoActionNeeded"
       >
         <span>
-          InboxPage.default-purchase.received.status
-        </span>
-      </div>
-    </div>
-  </a>
-</div>
-`;
-
-exports[`InboxPage InboxItem: default-purchase process with "item" check purchase: transition/mark-received-from-disputed 1`] = `
-<div
-  class="item"
->
-  <div
-    class="itemAvatar"
-  >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
-    >
-      <span
-        class="initials"
-      >
-        TT
-      </span>
-    </a>
-  </div>
-  <a
-    class="itemLink"
-    href="/sale/id-purchase-MARK_RECEIVED_FROM_DISPUTED-sale"
-  >
-    <div
-      class="rowNotificationDot"
-    />
-    <div
-      class="itemUsername"
-    >
-      <span
-        class=""
-      >
-        customer display name
-      </span>
-    </div>
-    <div
-      class="itemTitle"
-    >
-      listing1 title
-    </div>
-    <div
-      class="itemDetails"
-    >
-      <span>
-        InboxPage.quantity
-      </span>
-    </div>
-    <div
-      class="itemState"
-    >
-      <div
-        class="stateName stateNoActionNeeded"
-      >
-        <span>
-          InboxPage.default-purchase.received.status
-        </span>
-      </div>
-    </div>
-  </a>
-</div>
-`;
-
-exports[`InboxPage InboxItem: default-purchase process with "item" check purchase: transition/mark-received-from-purchased 1`] = `
-<div
-  class="item"
->
-  <div
-    class="itemAvatar"
-  >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
-    >
-      <span
-        class="initials"
-      >
-        TT
-      </span>
-    </a>
-  </div>
-  <a
-    class="itemLink"
-    href="/sale/id-purchase-MARK_RECEIVED_FROM_PURCHASED-sale"
-  >
-    <div
-      class="rowNotificationDot"
-    />
-    <div
-      class="itemUsername"
-    >
-      <span
-        class=""
-      >
-        customer display name
-      </span>
-    </div>
-    <div
-      class="itemTitle"
-    >
-      listing1 title
-    </div>
-    <div
-      class="itemDetails"
-    >
-      <span>
-        InboxPage.quantity
-      </span>
-    </div>
-    <div
-      class="itemState"
-    >
-      <div
-        class="stateName stateNoActionNeeded"
-      >
-        <span>
-          InboxPage.default-purchase.received.status
-        </span>
-      </div>
-    </div>
-  </a>
-</div>
-`;
-
-exports[`InboxPage InboxItem: default-purchase process with "item" check purchase: transition/operator-dispute 1`] = `
-<div
-  class="item"
->
-  <div
-    class="itemAvatar"
-  >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
-    >
-      <span
-        class="initials"
-      >
-        TT
-      </span>
-    </a>
-  </div>
-  <a
-    class="itemLink"
-    href="/sale/id-purchase-OPERATOR_DISPUTE-sale"
-  >
-    <div
-      class="rowNotificationDot"
-    />
-    <div
-      class="itemUsername"
-    >
-      <span
-        class=""
-      >
-        customer display name
-      </span>
-    </div>
-    <div
-      class="itemTitle"
-    >
-      listing1 title
-    </div>
-    <div
-      class="itemDetails"
-    >
-      <span>
-        InboxPage.quantity
-      </span>
-    </div>
-    <div
-      class="itemState"
-    >
-      <div
-        class="stateName stateActionNeeded"
-      >
-        <span>
-          InboxPage.default-purchase.disputed.status
-        </span>
-      </div>
-    </div>
-  </a>
-</div>
-`;
-
-exports[`InboxPage InboxItem: default-purchase process with "item" check purchase: transition/operator-mark-delivered 1`] = `
-<div
-  class="item"
->
-  <div
-    class="itemAvatar"
-  >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
-    >
-      <span
-        class="initials"
-      >
-        TT
-      </span>
-    </a>
-  </div>
-  <a
-    class="itemLink"
-    href="/sale/id-purchase-OPERATOR_MARK_DELIVERED-sale"
-  >
-    <div
-      class="rowNotificationDot"
-    />
-    <div
-      class="itemUsername"
-    >
-      <span
-        class=""
-      >
-        customer display name
-      </span>
-    </div>
-    <div
-      class="itemTitle"
-    >
-      listing1 title
-    </div>
-    <div
-      class="itemDetails"
-    >
-      <span>
-        InboxPage.quantity
-      </span>
-    </div>
-    <div
-      class="itemState"
-    >
-      <div
-        class="stateName stateNoActionNeeded"
-      >
-        <span>
-          InboxPage.default-purchase.delivered.status
+          InboxPage.default-purchase.declined.status
         </span>
       </div>
     </div>
@@ -6750,68 +6498,6 @@ exports[`InboxPage InboxItem: default-purchase process with "item" check purchas
   <a
     class="itemLink"
     href="/sale/id-purchase-REQUEST_PAYMENT-sale"
-  >
-    <div
-      class="rowNotificationDot"
-    />
-    <div
-      class="itemUsername"
-    >
-      <span
-        class=""
-      >
-        customer display name
-      </span>
-    </div>
-    <div
-      class="itemTitle"
-    >
-      listing1 title
-    </div>
-    <div
-      class="itemDetails"
-    >
-      <span>
-        InboxPage.quantity
-      </span>
-    </div>
-    <div
-      class="itemState"
-    >
-      <div
-        class="stateName stateActionNeeded"
-      >
-        <span>
-          InboxPage.default-purchase.pending-payment.status
-        </span>
-      </div>
-    </div>
-  </a>
-</div>
-`;
-
-exports[`InboxPage InboxItem: default-purchase process with "item" check purchase: transition/request-payment-after-inquiry 1`] = `
-<div
-  class="item"
->
-  <div
-    class="itemAvatar"
-  >
-    <a
-      class="root"
-      href="/u/customer"
-      title="customer display name"
-    >
-      <span
-        class="initials"
-      >
-        TT
-      </span>
-    </a>
-  </div>
-  <a
-    class="itemLink"
-    href="/sale/id-purchase-REQUEST_PAYMENT_AFTER_INQUIRY-sale"
   >
     <div
       class="rowNotificationDot"

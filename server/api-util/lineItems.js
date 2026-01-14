@@ -5,8 +5,8 @@ const {
   getProviderCommissionMaybe,
   getCustomerCommissionMaybe,
 } = require('./lineItemHelpers');
-const { types } = require('sharetribe-flex-sdk');
-const { Money } = types;
+const { sdkTypes } = require("@vansite/ts-sharetribe-flex-sdk");
+const { Money } = sdkTypes;
 
 /**
  * Get quantity and add extra line-items that are related to delivery method
