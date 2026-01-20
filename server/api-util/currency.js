@@ -1,7 +1,7 @@
 const Decimal = require('decimal.js');
 const has = require('lodash/has');
-const { types } = require('sharetribe-flex-sdk');
-const { Money } = types;
+const { sdkTypes } = require("@vansite/ts-sharetribe-flex-sdk");
+const { Money } = sdkTypes;
 
 /** Helper functions for handling currency */
 

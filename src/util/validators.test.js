@@ -1,4 +1,4 @@
-import { types as sdkTypes } from './sdkLoader';
+import { sdkTypes } from '@vansite/ts-sharetribe-flex-sdk';
 import {
   required,
   requiredStringNoTrim,

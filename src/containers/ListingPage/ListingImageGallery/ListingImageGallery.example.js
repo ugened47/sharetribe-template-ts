@@ -1,5 +1,5 @@
 import React from 'react';
-import { types as sdkTypes } from '../../../util/sdkLoader';
+import { sdkTypes } from '@vansite/ts-sharetribe-flex-sdk';
 import ListingImageGallery from './ListingImageGallery';
 
 const { UUID } = sdkTypes;

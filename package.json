@@ -10,6 +10,7 @@
     "@reduxjs/toolkit": "2.11.2",
     "@sentry/browser": "^8.55.0",
     "@sentry/node": "^8.55.0",
+    "@vansite/ts-sharetribe-flex-sdk": "^1.0.33",
     "autosize": "^5.0.2",
     "basic-auth": "^2.0.1",
     "body-parser": "^1.20.3",
@@ -66,13 +67,28 @@
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^13.5.0",
+    "@types/google.maps": "^3.58.1",
+    "@types/invariant": "^2.2.37",
+    "@types/jest": "^30.0.0",
+    "@types/js-cookie": "^3.0.6",
+    "@types/loadable__component": "^5.13.10",
+    "@types/lodash": "^4.17.20",
+    "@types/moment": "^2.11.29",
+    "@types/node": "^24.7.0",
+    "@types/react": "^18.3.26",
+    "@types/react-dom": "^18.3.7",
+    "@types/react-router-dom": "^5.3.3",
+    "@typescript-eslint/eslint-plugin": "^5.62.0",
+    "@typescript-eslint/parser": "^5.62.0",
     "bfj": "^9.1.2",
     "chalk": "^v4.1.2",
     "concurrently": "^8.2.2",
     "cross-env": "^7.0.3",
     "inquirer": "^8.2.6",
     "nodemon": "^3.1.9",
-    "prettier": "^1.18.2"
+    "prettier": "^1.18.2",
+    "typescript": "^4.9.5",
+    "typescript-loadable-components-plugin": "^1.0.3"
   },
   "resolutions": {
     "sharetribe-scripts/webpack-dev-server/express/path-to-regexp": "0.1.12",
@@ -85,10 +101,26 @@
   },
   "jest": {
     "moduleNameMapper": {
-      "axios": "axios/dist/node/axios.cjs"
+      "axios": "axios/dist/node/axios.cjs",
+      "^@/(.*)$": "<rootDir>/src/$1",
+      "^@/components/(.*)$": "<rootDir>/src/components/$1",
+      "^@/containers/(.*)$": "<rootDir>/src/containers/$1",
+      "^@/util/(.*)$": "<rootDir>/src/util/$1",
+      "^@/ducks/(.*)$": "<rootDir>/src/ducks/$1",
+      "^@/config/(.*)$": "<rootDir>/src/config/$1",
+      "^@/routing/(.*)$": "<rootDir>/src/routing/$1",
+      "^@/marketplaceurator-core/(.*)$": "<rootDir>/src/marketplaceurator-core/$1"
     }
   },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
   "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "audit": "yarn audit --json | node scripts/audit.js",
     "clean": "rm -rf build/*",
     "config": "node scripts/config.js",

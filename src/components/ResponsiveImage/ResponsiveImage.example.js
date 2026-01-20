@@ -1,6 +1,6 @@
 import React from 'react';
 import ResponsiveImage from './ResponsiveImage';
-import { types as sdkTypes } from '../../util/sdkLoader';
+import { sdkTypes } from '@vansite/ts-sharetribe-flex-sdk';
 
 import css from './ResponsiveImageExample.module.css';
 

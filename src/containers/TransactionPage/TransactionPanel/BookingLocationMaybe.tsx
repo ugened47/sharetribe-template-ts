@@ -1,0 +1,63 @@
+import React from 'react';
+import classNames from 'classnames';
+
+import { FormattedMessage } from '../../../util/reactIntl';
+import { Heading } from '../../../components';
+
+import AddressLinkMaybe from './AddressLinkMaybe';
+
+import css from './TransactionPanel.module.css';
+
+interface Geolocation {
+  lat?: number;
+  lng?: number;
+}
+
+interface Location {
+  address?: string;
+  building?: string;
+}
+
+interface Listing {
+  attributes?: {
+    publicData?: {
+      location?: Location;
+    };
+    geolocation?: Geolocation;
+  };
+}
+
+// Functional component as a helper to build ActivityFeed section
+interface BookingLocationMaybeProps {
+  className?: string;
+  rootClassName?: string;
+  listing?: Listing;
+  showBookingLocation?: boolean;
+}
+
+const BookingLocationMaybe: React.FC<BookingLocationMaybeProps> = props => {
+  const { className, rootClassName, listing, showBookingLocation } = props;
+  const classes = classNames(rootClassName || css.bookingLocationContainer, className);
+
+  if (showBookingLocation) {
+    const location = listing?.attributes?.publicData?.location || {};
+    return (
+      <div className={classes}>
+        <Heading as="h3" rootClassName={css.sectionHeading}>
+          <FormattedMessage id="TransactionPanel.bookingLocationHeading" />
+        </Heading>
+        <div className={css.bookingLocationContent}>
+          <AddressLinkMaybe
+            linkRootClassName={css.bookingLocationAddress}
+            location={location}
+            geolocation={listing?.attributes?.geolocation}
+            showAddress={true}
+          />
+        </div>
+      </div>
+    );
+  }
+  return null;
+};
+
+export default BookingLocationMaybe;

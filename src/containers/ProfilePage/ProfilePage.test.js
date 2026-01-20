@@ -2,7 +2,7 @@ import React, { act } from 'react';
 import '@testing-library/jest-dom';
 
 import configureStore from '../../store';
-import { types as sdkTypes } from '../../util/sdkLoader';
+import { sdkTypes } from '@vansite/ts-sharetribe-flex-sdk';
 import {
   createCurrentUser,
   createListing,

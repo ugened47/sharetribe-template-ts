@@ -1,7 +1,7 @@
 import React from 'react';
 import Decimal from 'decimal.js';
 
-import { types as sdkTypes } from '../../util/sdkLoader';
+import { sdkTypes } from '@vansite/ts-sharetribe-flex-sdk';
 import { injectIntl } from '../../util/reactIntl';
 import { createUser, createListing, createTransaction } from '../../util/testData';
 import { LINE_ITEM_ITEM } from '../../util/types';

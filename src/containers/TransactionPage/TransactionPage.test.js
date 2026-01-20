@@ -2,7 +2,7 @@ import React, { act } from 'react';
 import '@testing-library/jest-dom';
 import Decimal from 'decimal.js';
 
-import { types as sdkTypes } from '../../util/sdkLoader';
+import { sdkTypes } from '@vansite/ts-sharetribe-flex-sdk';
 import {
   LINE_ITEM_DAY,
   LINE_ITEM_HOUR,

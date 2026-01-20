@@ -1,6 +1,6 @@
 const Decimal = require('decimal.js');
-const { types } = require('sharetribe-flex-sdk');
-const { Money } = types;
+const { sdkTypes } = require("@vansite/ts-sharetribe-flex-sdk");
+const { Money } = sdkTypes;
 const { convertDecimalJSToNumber, getAmountAsDecimalJS } = require('./currency');
 
 describe('currency utils', () => {

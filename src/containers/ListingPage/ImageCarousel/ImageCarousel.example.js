@@ -1,5 +1,5 @@
 import React from 'react';
-import { types as sdkTypes } from '../../../util/sdkLoader';
+import { sdkTypes } from '@vansite/ts-sharetribe-flex-sdk';
 import ImageCarousel from './ImageCarousel';
 
 const { UUID } = sdkTypes;

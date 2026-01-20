@@ -1,5 +1,5 @@
-const { types } = require('sharetribe-flex-sdk');
-const { Money } = types;
+const { sdkTypes } = require("@vansite/ts-sharetribe-flex-sdk");
+const { Money } = sdkTypes;
 const { transactionLineItems } = require('./lineItems');
 
 describe('transactionLineItems', () => {
